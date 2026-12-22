@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillBridge BW — Local Skills &amp; Youth Marketplace in Botswana</title>
+  <meta name="description" content="Connect with trusted Botswana youth, student freelancers, apprentices, technicians, and small contractors. Guaranteed Service stat bars and verified-customer-only reviews." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#discover" class="brand" data-nav="discover">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 17c2.5-6 13.5-6 16 0" />
+            <path d="M7 11c1.8-3.5 8.2-3.5 10 0" />
+            <circle cx="12" cy="18" r="1.6" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          SkillBridge <span class="brand-bw">BW</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <button class="nav-btn active" data-nav="discover">
+          <span>Discover Skills</span>
+        </button>
+        <button class="nav-btn" data-nav="bookings">
+          <span>My Bookings</span>
+          <span class="nav-count green" id="nav-review-badge" title="Jobs ready for verified review" hidden>0</span>
+        </button>
+        <button class="nav-btn" data-nav="studio">
+          <span>Provider Studio</span>
+        </button>
+        <button class="nav-btn" data-nav="trust">
+          <span>How It Works</span>
+        </button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="user-pill" id="btn-user-info" title="Active demo consumer account">
+          <span class="user-avatar-sm" id="nav-user-initials">LM</span>
+          <span class="user-name-label" id="nav-user-name">Lesego Molefe</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== VIEW 1: DISCOVER MARKETPLACE ==================== -->
+    <section class="view active" id="view-discover" aria-label="Discover skills marketplace">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Botswana's youth skills &amp; services marketplace
+          </div>
+          <h1>Real skills. Real proof.<br /><span>Guaranteed local work.</span></h1>
+          <p class="hero-sub">
+            Find trusted students, apprentices, independent technicians, and small contractors across Botswana — every profile backed by a live <strong>Work Done vs. Not Done</strong> stat bar and <strong>verified-customer-only reviews</strong>.
+          </p>
+
+          <form class="search-box" id="hero-search-form">
+            <label class="search-field">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span class="sr-only">Search skill or person</span>
+              <input type="text" id="search-input" placeholder="Try laptop repair, CCTV, maths, carpentry..." />
+            </label>
+            <label class="search-field search-divider">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span class="sr-only">Select town or city</span>
+              <select id="city-select"></select>
+            </label>
+            <button type="submit" class="btn btn-primary btn-lg">Find Pros</button>
+          </form>
+
+          <div class="hero-metrics" id="hero-metrics"></div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-img-wrap" id="hero-img-wrap">
+            <img src="assets/hero-botswana.jpg" alt="Young Batswana skilled freelancers and technicians smiling in a bright Gaborone studio" id="hero-photo" />
+          </div>
+          <div class="hero-float-card" id="hero-float-stat"></div>
+        </div>
+      </div>
+
+      <!-- Promoted Spotlight Band (Monetization Showcase) -->
+      <section class="promoted-band" id="promoted-section">
+        <div class="section-head" style="margin-bottom: 12px;">
+          <div>
+            <h2>
+              <span style="color:#d97706;">⚡</span> Promoted Spotlight
+              <span class="badge badge-promoted">Sponsored</span>
+            </h2>
+            <p>Featured local pros who boosted their profile to get discovered faster.</p>
+          </div>
+          <button class="btn btn-gold btn-sm" data-open-studio-tab="boost">Promote Your Profile</button>
+        </div>
+        <div class="providers-grid" id="promoted-grid"></div>
+      </section>
+
+      <!-- Category & Provider Type Filters -->
+      <section class="section" id="browse-section">
+        <div class="section-head">
+          <div>
+            <h2>Browse Skilled Pros</h2>
+            <p id="results-count">Showing skilled providers across Botswana</p>
+          </div>
+          <select class="sort-select" id="sort-select" aria-label="Sort providers">
+            <option value="recommended">Sort: Recommended</option>
+            <option value="guarantee">Highest Guaranteed %</option>
+            <option value="done">Most Work Done</option>
+            <option value="rating">Highest Rated</option>
+            <option value="price_low">Lowest Price (BWP)</option>
+          </select>
+        </div>
+
+        <div class="chip-row" id="category-chips"></div>
+
+        <div class="filter-toolbar">
+          <div class="type-pills" id="type-pills"></div>
+          <button class="btn btn-ghost btn-sm" id="btn-clear-filters" hidden>Clear filters</button>
+        </div>
+
+        <div class="providers-grid" id="all-providers-grid" style="margin-top: 16px;"></div>
+      </section>
+
+      <!-- Trust Strip -->
+      <section class="trust-strip" aria-label="Why SkillBridge BW is trusted">
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div>
+            <h3>Guaranteed Service Bar</h3>
+            <p>Every profile transparently shows real Work Done, In Progress, and Work Not Done counts — no hiding bad jobs.</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <div>
+            <h3>Verified Reviews Only</h3>
+            <p>Reviews stay strictly locked unless you actually booked and completed a job with that technician or freelancer.</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <h3>Built for Botswana Youth</h3>
+            <p>Students, apprentices, part-timers, and small contractors start free and grow with affordable P49–P149 plans.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 2: MY BOOKINGS ==================== -->
+    <section class="view" id="view-bookings" aria-label="My bookings and verified reviews">
+      <div class="section-head" style="margin-top: 26px;">
+        <div>
+          <h2>My Bookings &amp; Verified Reviews</h2>
+          <p>Track jobs booked by <strong id="bookings-user-name">Lesego Molefe</strong>. Marking work done updates the provider's Guaranteed Service Bar and unlocks your exclusive review.</p>
+        </div>
+        <button class="btn btn-primary btn-sm" data-nav="discover">+ Book Another Skill</button>
+      </div>
+
+      <div class="info-banner" style="margin-bottom: 18px;">
+        <span style="font-size:1.2rem;">🔒</span>
+        <div>
+          <strong>Why reviews unlock here:</strong> To protect providers and customers from fake reviews, SkillBridge BW only unlocks the review form for a <strong>Completed</strong> job tied to your account. Try completing the in-progress job below (or reviewing the completed one) to see it update live!
+        </div>
+      </div>
+
+      <div class="booking-list" id="bookings-list"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: PROVIDER STUDIO (REVENUE + LISTING) ==================== -->
+    <section class="view" id="view-studio" aria-label="Provider studio, subscriptions, and promotions">
+      <div class="section-head" style="margin-top: 26px;">
+        <div>
+          <h2>Provider Studio</h2>
+          <p>Manage your skill profile, incoming jobs, Business Subscription, and Promoted Profile boosts.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" id="btn-view-my-public-profile">Preview My Public Profile</button>
+      </div>
+
+      <div class="studio-tabs" id="studio-tabs">
+        <button class="studio-tab active" data-studio-tab="overview">📊 Overview &amp; Jobs</button>
+        <button class="studio-tab" data-studio-tab="profile">✏️ Edit / Create Profile</button>
+        <button class="studio-tab" data-studio-tab="plans">💼 Business Subscriptions</button>
+        <button class="studio-tab" data-studio-tab="boost">⚡ Promote Profile</button>
+      </div>
+
+      <div id="studio-content"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: HOW IT WORKS / TRUST ==================== -->
+    <section class="view" id="view-trust" aria-label="How SkillBridge BW works">
+      <div class="hero" style="grid-template-columns: 1fr; padding: 34px;">
+        <div style="max-width: 780px;">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Transparent Trust System</div>
+          <h1>How SkillBridge BW builds <span>trust &amp; jobs</span> across Botswana.</h1>
+          <p class="hero-sub" style="max-width: 700px;">
+            Many talented young people in Botswana can fix a laptop, wire CCTV, build a website, or repair a fridge — but have no storefront or referrals. SkillBridge BW gives them a credible digital track record in minutes.
+          </p>
+        </div>
+        <div class="plans-grid" style="margin-top: 6px;">
+          <div class="panel">
+            <h3 style="margin:0 0 8px;">1. Guaranteed Service Stat Bar</h3>
+            <p style="margin:0;color:var(--ink-muted);font-size:0.9rem;">
+              Every provider card and profile shows a clear visual bar of <strong>Work Done</strong> (green), <strong>In Progress</strong> (amber), and <strong>Work Not Done</strong> (red), plus ratings and past experiences. Customers immediately see reliability before booking.
+            </p>
+          </div>
+          <div class="panel">
+            <h3 style="margin:0 0 8px;">2. Exclusive Verified Reviews</h3>
+            <p style="margin:0;color:var(--ink-muted);font-size:0.9rem;">
+              Nobody can post fake 5-star hype or unfair 1-star sabotage. The review button stays <strong>strictly locked</strong> unless you actually received help through a completed SkillBridge job with that person.
+            </p>
+          </div>
+          <div class="panel">
+            <h3 style="margin:0 0 8px;">3. Sustainable Revenue Model</h3>
+            <p style="margin:0;color:var(--ink-muted);font-size:0.9rem;">
+              Free for consumers to browse and free for students to start. Revenue comes from optional <strong>Business Subscriptions</strong> (P49–P149/month) and <strong>Promoted Profile</strong> boosts (P35–P199) for faster local discovery.
+            </p>
+          </div>
+        </div>
+        <div class="panel" style="margin-top: 12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px;">
+          <div>
+            <h3 style="margin:0 0 4px;">Try the complete demo flow in 3 clicks</h3>
+            <p style="margin:0;color:var(--ink-muted);font-size:0.88rem;">
+              1) Open any unbooked pro (e.g. <strong>Thato Modise</strong>) to see the <strong>locked</strong> review gate. &nbsp;2) Go to <strong>My Bookings</strong> to unlock &amp; submit a verified review for <strong>Kabelo Kgosi</strong>. &nbsp;3) Boost your profile in <strong>Provider Studio</strong>!
+            </p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary" data-nav="discover">Explore Marketplace</button>
+            <button class="btn btn-outline" data-nav="bookings">Go to My Bookings</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div>
+        <strong>SkillBridge BW</strong> — Empowering youth skills, local technicians &amp; trusted services across Botswana. 🇧🇼
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+        <span style="font-size:0.78rem;">Interactive prototype • Data saved locally in browser</span>
+        <button class="btn btn-outline btn-sm" id="btn-reset-demo">Reset Demo Data</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== PROVIDER PROFILE MODAL ==================== -->
+  <div class="modal-backdrop" id="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="profile-modal-title">Provider Profile</h2>
+        <button class="modal-close" data-close-modal="profile-modal" aria-label="Close profile">✕</button>
+      </div>
+      <div class="modal-body" id="profile-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== BOOKING MODAL ==================== -->
+  <div class="modal-backdrop" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="booking-modal-title">Book Service</h3>
+        <button class="modal-close" data-close-modal="booking-modal" aria-label="Close booking form">✕</button>
+      </div>
+      <div class="modal-body" id="booking-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CHECKOUT PREVIEW MODAL (PLANS / BOOSTS) ==================== -->
+  <div class="modal-backdrop" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="checkout-modal-title">Activate Plan / Boost</h3>
+        <button class="modal-close" data-close-modal="checkout-modal" aria-label="Close checkout">✕</button>
+      </div>
+      <div class="modal-body" id="checkout-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+  <script defer src="data.js"></script>
+  <script defer src="store.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
